@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Optimus Dammy Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a hiring manager scanning credits, same hand as the CV
+   IDEA the CV itself, carried onto a web page: name, contact rule, grey summary panel, label/value rows
+   PICTURE the credits table inside the grey panel, filled dots per discipline
+   COLOUR white, black, warm grey panel #f0efed, hairline rules; night inverts to near-black with a charcoal panel
+   TYPE Inter throughout, as on the CV
+   LAYOUT one column at CV measure (900px), sections under thin rules; phone stacks the label/value rows */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111112);--ink:light-dark(#111111,#ededed);--mute:light-dark(#5f5f5f,#a3a3a3);--line:light-dark(#dcdcdc,#2f2f31);--panel:light-dark(#f0efed,#1c1c1e);--dot:light-dark(#111111,#ededed)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{max-width:900px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,16px) 48px}
+h1{font-size:clamp(34px,5.4vw,44px);font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:0}
+.contact{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:4px 0;font-size:15px}
+.contact>*:not(:last-child)::after{content:"|";margin:0 8px;color:var(--mute)}
+.role{margin:6px 0 0;color:var(--mute);font-size:16px}
+section{border-top:1px solid var(--line);padding-top:26px;margin-top:30px}
+h2{font-size:22px;font-weight:500;letter-spacing:-.01em;margin:0 0 16px}
+.panel{background:var(--panel);border-radius:10px;padding:clamp(16px,2.6vw,26px)}
+.panel h3{font-size:15px;font-weight:700;margin:0 0 10px}
+.panel ul{margin:0;padding-left:18px}
+.panel li{margin:4px 0}
+.rows{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:8px 24px;font-size:15px;margin:0}
+.rows dt{font-weight:700}.rows dd{margin:0}
+.scroll{overflow-x:auto;margin-top:18px}
+table{border-collapse:collapse;width:100%;min-width:600px;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+thead th{font-size:13px;font-weight:700}
+th.c,td.c{text-align:center;width:11%}
+td.p a{font-weight:600}
+td.p small{display:block;color:var(--mute);font-size:13px}
+td.y{white-space:nowrap;color:var(--mute);font-variant-numeric:tabular-nums;width:1%}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--dot)}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+.case p{margin:0 0 14px;max-width:68ch}
+.case .rows{margin-top:6px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:8px;text-decoration:none;font-weight:600;font-size:15px}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;padding:12px 0;border-bottom:1px solid var(--line)}
+.list li:first-child{padding-top:0}
+.list b{font-weight:600}
+.list .k{color:var(--mute);font-size:14px;grid-column:1}
+.list .y{font-style:italic;white-space:nowrap;grid-row:1;grid-column:2}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+@media(max-width:600px){.rows{grid-template-columns:minmax(0,1fr);gap:2px}.rows dd{margin-bottom:10px}.contact>*:not(:last-child)::after{display:none}.contact{flex-direction:column}}
+@media print{.btns{display:none}.scroll{overflow:visible}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+  <h1>Oluwadamilola Damisa</h1>
+  <p class="role">Credited as Optimus Dammy · Producer, director, cinematographer and editor</p>
+  <p class="contact"><span>(437) 665-4081</span><a href="mailto:optimus.dammy@gmail.com">optimus.dammy@gmail.com</a><span>Toronto, ON</span><a href="https://linkedin.com/in/optimus-dammy">LinkedIn.com/in/optimus-dammy/</a></p>
+</header>
+
+<section>
+  <div class="panel">
+    <h3>Credits by discipline</h3>
+    <p class="note" style="margin:0">Every title links to the published video, where the role is listed in its description.</p>
+    <div class="scroll" role="region" aria-label="Credits by project">
+      <table>
+        <thead><tr><th>Project and credited role</th><th>Year</th><th class="c">Direct / produce</th><th class="c">Camera</th><th class="c">Edit</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="case">
+  <h2>Led from brief to delivery</h2>
+  <p>In 2021, Femi Kuti and Made Kuti recorded at-home performance sessions in Lagos for two international music outlets: KEXP in Seattle and World Cafe from WXPN, distributed by NPR. I'm credited as director and first camera on all three films.</p>
+  <dl class="rows">
+    <dt>Brief</dt><dd>Film a full live band performance and interview for release by two international music outlets.</dd>
+    <dt>Crew</dt><dd>Directed a three-camera team, running first camera alongside second and third camera operators.</dd>
+    <dt>Shoot</dt><dd>A live multi-song band performance, with the World Cafe set recorded at The New Afrika Shrine in Lagos.</dd>
+    <dt>Result</dt><dd>Released on the KEXP and World Cafe channels; the KEXP full performance has passed 54,000 views.</dd>
+  </dl>
+  <div class="btns"><a class="btn" href="https://www.youtube.com/watch?v=GOqmSv5cIlc">Watch on KEXP</a><a class="btn" href="https://www.youtube.com/watch?v=R-zwk-zWDi0">Watch on World Cafe</a></div>
+</section>
+
+<section>
+  <h2>Selected work</h2>
+  <ul class="list" id="cards"></ul>
+</section>
+
+<section>
+  <h2>Published photography</h2>
+  <ul class="list">
+    <li><a href="https://www.wnycstudios.org/podcasts/gig-alerts/episodes/femi-kuti-we-struggle-everyday-weekly-music-roundup"><b>WNYC Studios, New York</b></a><span class="k">Femi Kuti portrait, credited</span><span class="y">2021</span></li>
+    <li><a href="https://www.banlieuesbleues.org/festival/evenement/3094/2020-03-28-2030-festival-femi-kuti/"><b>Banlieues Bleues festival, France</b></a><span class="k">Femi Kuti press photo, credited</span><span class="y">2020</span></li>
+    <li><a href="https://www.latins-de-jazz.com/femi-kuti-presente-one-people-one-world/femi-kuti-optimus-dammy/"><b>Latins de Jazz</b></a><span class="k">Femi Kuti, One People One World feature</span><span class="y">2018</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Production skills</h2>
+  <dl class="rows">
+    <dt>Producing &amp; directing:</dt><dd>Live sessions, music videos, fashion films; crew and talent coordination</dd>
+    <dt>Camera:</dt><dd>First camera on multi-camera shoots, camera assisting, stills photography</dd>
+    <dt>Post-production:</dt><dd>Editing and finishing in DaVinci Resolve and Adobe Creative Suite</dd>
+    <dt>Licence:</dt><dd>Valid Ontario full G driver's licence</dd>
+  </dl>
+</section>
+
+<footer><span>Oluwadamilola Damisa</span><span>Portfolio · December 2026</span></footer>
+</main>
+<script>
+{
+const V=id=>'https://www.youtube.com/watch?v='+id;
+const W=[
+ {id:'GOqmSv5cIlc',t:'Femi Kuti and Made Kuti, Full Performance (Live on KEXP at Home)',k:'Live session · KEXP',y:2021,r:'Director & first camera',d:1,c:1,e:0,v:'54K views'},
+ {id:'R-zwk-zWDi0',t:'Femi & Made Kuti, 3 Song Set (Recorded Live for World Cafe)',k:'Live session · World Cafe / WXPN',y:2021,r:'Director & first camera, three-camera team',d:1,c:1,e:0,v:''},
+ {id:'y4WJGiVEP_Q',t:'Femi Kuti & Made Kuti, Performance & Interview (KEXP at Home)',k:'Live session · KEXP',y:2021,r:'Director & first camera',d:1,c:1,e:0,v:'13K views'},
+ {id:'dgSswbRoIMk',t:"Maxivive D/W'25: Dolls of Ms Francis",k:'Fashion film · Maxivive',y:2025,r:'Editor & producer',d:1,c:0,e:1,v:''},
+ {id:'wyoAbMANuyc',t:'Mádé Kuti, Free Your Mind (Official Video)',k:'Music video · Partisan Records',y:2020,r:'Filmed by',d:0,c:1,e:0,v:'175K views'},
+ {id:'vwVqWvDodrY',t:'Femi Kuti, One People One World (Official Video)',k:'Music video',y:2018,r:'Shooting director',d:1,c:1,e:0,v:'88K views'},
+ {id:'5oLxy-7OAN8',t:'Maxivive Artisanal Dry/Wet 2023 Collection',k:'Fashion film · Maxivive',y:2023,r:'Camera 2 operator & editor',d:0,c:1,e:1,v:'10K views'},
+ {id:'ZwqZNrFLX0A',t:"Maxivive Ebenezer Enby DW'24",k:'Fashion film · Maxivive',y:2024,r:'Editor',d:0,c:0,e:1,v:''},
+ {id:'JHfA88BsviA',t:"Perhaps, Ms Doherty DW '24",k:'Fashion film · Maxivive',y:2024,r:'Editor',d:0,c:0,e:1,v:''},
+ {id:'1K-op5uF4Ac',t:'Tena Tenpo, benmaelen & MOJO AF, Up (Official Video)',k:'Music video · Outer South',y:2023,r:'1st AC',d:0,c:1,e:0,v:'26K views'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const dot=(on,cl,l)=>on?'<span class="dot" role="img" aria-label="'+l+'"></span>':'';
+document.getElementById('rows').innerHTML=W.map(w=>'<tr><td class="p"><a href="'+V(w.id)+'">'+esc(w.t)+'</a><small>'+esc(w.r)+'</small></td><td class="y">'+w.y+'</td><td class="c">'+dot(w.d,'','Directed or produced')+'</td><td class="c">'+dot(w.c,'b','Camera')+'</td><td class="c">'+dot(w.e,'k','Edited')+'</td></tr>').join('');
+document.getElementById('cards').innerHTML=W.map(w=>'<li><a href="'+V(w.id)+'"><b>'+esc(w.t)+'</b></a><span class="k">'+esc(w.r)+' · '+esc(w.k)+(w.v?' · '+esc(w.v):'')+'</span><span class="y">'+w.y+'</span></li>').join('');
+}
+</script>
+</body>
+</html>
